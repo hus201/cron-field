@@ -48,36 +48,21 @@ You can also use cron-field in a normal HTML page without a bundler. Load React 
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script src="node_modules/cron-field/dist/cron-field.iife.js"></script>
 <script>
-  CronField.mount('#cron-field', {
-    types: ['interval', 'exact', 'dow', 'dom'],
-    allowDelay: true,
-    onChange: function (value) {
-      console.log(value.repeatValue);
-      console.log(value.startDate);
-      console.log(value.summary);
-    },
+  window.addEventListener('load', function () {
+    CronField.mount('#cron-field', {
+      types: ['interval', 'exact', 'dow', 'dom'],
+      allowDelay: true,
+      onChange: function (value) {
+        console.log(value.repeatValue);
+        console.log(value.startDate);
+        console.log(value.summary);
+      },
+    });
   });
 </script>
 ```
 
-See `examples/html/index.html` for a working example (run `npm run pages:build`, then open `site/index.html`).
-
-## Demo
-
-Live demo: [https://hus201.github.io/cron-field/](https://hus201.github.io/cron-field/)
-
-GitHub Pages deploys automatically from `main` via GitHub Actions. To enable it the first time:
-
-1. Push this repo to GitHub
-2. Go to **Settings → Pages**
-3. Under **Build and deployment**, set **Source** to **GitHub Actions**
-
-To preview locally:
-
-```bash
-npm run pages:build
-# open site/index.html in a browser
-```
+See `examples/html/index.html` for a working example (run `npm run build` first, then copy `dist/style.css` and `dist/cron-field.iife.js` alongside the HTML file).
 
 ## Props
 
@@ -99,10 +84,9 @@ npm run pages:build
 
 ```bash
 npm install
-npm run build       # build the library to dist/
-npm run pages:build # build the GitHub Pages demo to site/
+npm run build
 ```
 
 ## License
 
-MIT
+[MIT](LICENSE)

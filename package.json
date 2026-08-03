@@ -25,7 +25,6 @@
   ],
   "scripts": {
     "build": "vite build && vite build --mode browser",
-    "pages:build": "npm run build && node scripts/build-pages.mjs",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
   },
   "peerDependencies": {

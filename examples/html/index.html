@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cron Field — Plain HTML Example</title>
+    <link rel="stylesheet" href="https://unpkg.com/react-datepicker/dist/react-datepicker.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 720px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      .nav {
+        display: flex;
+        gap: 0.5rem;
+        list-style: none;
+        padding: 0;
+      }
+
+      .nav-link {
+        padding: 0.5rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      .nav-link.active {
+        background: #e74c3c;
+        border-color: #e74c3c;
+        color: #fff;
+      }
+
+      .form-control {
+        padding: 0.375rem 0.75rem;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.375rem 0.75rem;
+        border-radius: 4px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .btn-outline-danger {
+        border: 1px solid #e74c3c;
+        color: #e74c3c;
+      }
+
+      .btn-danger {
+        background: #e74c3c;
+        color: #fff;
+      }
+
+      pre {
+        background: #f5f5f5;
+        padding: 1rem;
+        border-radius: 4px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Cron Field — Plain HTML</h1>
+    <div id="cron-field"></div>
+    <pre id="output">Waiting for schedule…</pre>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="./cron-field.iife.js"></script>
+    <script>
+      window.addEventListener('load', function () {
+        CronField.mount('#cron-field', {
+          onChange: function (value) {
+            document.getElementById('output').textContent = JSON.stringify(value, null, 2);
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

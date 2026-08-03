@@ -1,11 +1,12 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import './datepicker.css';
 import DelayConfig from "../DelayConfig";
 
-function IntervalTab(props : TabProps) {
+import type { TabProps } from '../../types';
+
+function IntervalTab(props: TabProps) {
     const [intervalType, setIntervalType] = useState('day');
     const [quantity, setQuantity] = useState(1);
     const [At, setAt] = useState(new Date());
@@ -19,27 +20,26 @@ function IntervalTab(props : TabProps) {
             const cron = `${UTC_M} ${UTC_H} */${quantity} * *`;
             const rule = 'cron: ' + cron;
             props.setRepeatRule(rule);
-            props.setSummery(`Every ${quantity} days At ${H}:${M}`);
+            props.setSummary(`Every ${quantity} days At ${H}:${M}`);
 
         }
         if(intervalType == 'week') {
             const cron = `${UTC_M} ${UTC_H} * * 0`;
             const rule = 'cron: ' + cron;
             props.setRepeatRule(rule);
-            props.setSummery(`Every Week At ${H}:${M}`);
+            props.setSummary(`Every Week At ${H}:${M}`);
         }
         if(intervalType == 'month') {
 
             const cron = `${UTC_M} ${UTC_H} 1 * *`;
             const rule = 'cron: ' + cron;
             props.setRepeatRule(rule);
-            props.setSummery(`Every Month At ${H}:${M}`);
+            props.setSummary(`Every Month At ${H}:${M}`);
         }
     }
 
     function onQuantityChange(event:any) {
         const value = event.target.value;
-        console.log(value);
         if(value) {
             setQuantity(parseInt(value));
             reProduceRepeat();

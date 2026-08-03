@@ -1,10 +1,12 @@
 import { PropsWithChildren } from 'react'
 import TabLink from './TabLink';
 
+import type { CronFieldType } from '../types';
+
 type TabListProps = {
-    active: string;
-    types: string[],
-    setType: (tab:string) => void;
+    active: CronFieldType;
+    types: CronFieldType[];
+    setType: (tab: CronFieldType) => void;
 }
 function TabList(props: PropsWithChildren<TabListProps>) {
 

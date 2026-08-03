@@ -3,8 +3,10 @@ import DayOfWeekTab from "./Tabs/DayOfWeekTab";
 import ExactTab from "./Tabs/ExactTab";
 import IntervalTab from "./Tabs/IntervalTab";
 
+import type { CronFieldType } from '../types';
+
 type TabContainerProps = {
-    type:string;
+    type: CronFieldType;
     setRepeatValue: (value:string)=>void,
     setSummary: (value:string)=>void,
     setStartDate: (value:string)=>void,
@@ -17,7 +19,7 @@ function TabContainer(props : TabContainerProps) {
         {props.type == 'interval' &&
           <IntervalTab
             setRepeatRule={props.setRepeatValue}
-            setSummery={props.setSummary}
+            setSummary={props.setSummary}
             setStartDate={props.setStartDate}
             allowDelay={props.allowDelay}
           />
@@ -25,7 +27,7 @@ function TabContainer(props : TabContainerProps) {
         {props.type == 'exact'&&
           <ExactTab
             setRepeatRule={props.setRepeatValue}
-            setSummery={props.setSummary}
+            setSummary={props.setSummary}
             setStartDate={props.setStartDate}
             allowDelay={props.allowDelay}
           />
@@ -33,7 +35,7 @@ function TabContainer(props : TabContainerProps) {
         {props.type == 'dow' &&
           <DayOfWeekTab
             setRepeatRule={props.setRepeatValue}
-            setSummery={props.setSummary}
+            setSummary={props.setSummary}
             setStartDate={props.setStartDate}
             allowDelay={props.allowDelay}
           />
@@ -41,7 +43,7 @@ function TabContainer(props : TabContainerProps) {
         {props.type == 'dom' &&
           <DayOfMonthTab
             setRepeatRule={props.setRepeatValue}
-            setSummery={props.setSummary}
+            setSummary={props.setSummary}
             setStartDate={props.setStartDate}
             allowDelay={props.allowDelay}
           />

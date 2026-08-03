@@ -4,20 +4,20 @@ type DelayConfigProps = {
     setStartDate: (value:string) => void;
 
 }
-function DelayConfig(props:DelayConfigProps) {
+function DelayConfig({ setStartDate }: DelayConfigProps) {
     const [date, setDate] = useState(new Date());
     const [delayed, setDelayed] = useState(false);
     function reProduceStartDate() {
       if(delayed) {
-        props.setStartDate(date.toUTCString());
+        setStartDate(date.toUTCString());
       } else {
-        props.setStartDate('');
+        setStartDate('');
       }
     }
     function onDateChange(newDate:Date) {
         setDate(newDate);
     }
-    useEffect(reProduceStartDate,[delayed,date]);
+    useEffect(reProduceStartDate, [delayed, date, setStartDate]);
   return (
     <div style={{ display:"flex", gap:"10px", alignItems:"center" }}>
             <span style={{textWrap:'nowrap'}}>Delayed Schedule</span>

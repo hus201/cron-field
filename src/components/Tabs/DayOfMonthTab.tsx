@@ -1,11 +1,11 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 import { useEffect, useState } from "react";
 import ReactDatePicker from "react-datepicker";
 import CheckBox from "../CheckBox";
 import DelayConfig from "../DelayConfig";
 
-function DayOfMonthTab(props : TabProps) {
+import type { TabProps } from '../../types';
+
+function DayOfMonthTab(props: TabProps) {
   const [At, setAt] = useState(new Date());
   const [selected, setSelected] = useState<number[]>([1]);
   function reProduceRepeat() {
@@ -26,7 +26,7 @@ function DayOfMonthTab(props : TabProps) {
     props.setRepeatRule(rule);
     const M = At.getMinutes();
     const H = At.getHours();
-    props.setSummery(`Every Month on the ${selected.join(',')} of it At ${H}:${M}`);
+    props.setSummary(`Every Month on the ${selected.join(',')} of it At ${H}:${M}`);
   }
   function onDateChange(date:any) {
     setAt(date!);
@@ -45,7 +45,7 @@ function DayOfMonthTab(props : TabProps) {
       <div style={{ display:"flex", flexWrap:'wrap', gap:"10px", alignItems:"center", }}>
             <span>Every</span>
             {[1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28].map(day => (
-              <CheckBox isSelected={selected.includes(day)} value={day} label={`${day}`} toggleSelection={toggleSelection} />
+              <CheckBox key={day} isSelected={selected.includes(day)} value={day} label={`${day}`} toggleSelection={toggleSelection} />
             ))}
         </div>
       <div style={{ display:"flex", gap:"10px", alignItems:"center", }}>

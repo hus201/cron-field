@@ -1,13 +1,15 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+import type { MouseEvent } from 'react';
+import type { CronFieldType } from '../types';
+
 type TabLinkProps = {
-    isActive:boolean;
-    identifier:string;
-    Label :string;
-    setType: (tab:string) => void;
+    isActive: boolean;
+    identifier: CronFieldType;
+    Label: string;
+    setType: (tab: CronFieldType) => void;
 };
 function TabLink(props: TabLinkProps) {
 
-    function changeTab(e:any) {
+    function changeTab(e: MouseEvent<HTMLAnchorElement>) {
         e.preventDefault();
         props.setType(props.identifier);
 

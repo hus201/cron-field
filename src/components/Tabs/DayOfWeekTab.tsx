@@ -1,11 +1,12 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 import { useEffect, useState } from "react";
 import ReactDatePicker from "react-datepicker";
 import CheckBox from "../CheckBox";
 import DelayConfig from "../DelayConfig";
-const DaysOfWeek = ["Sunday","Monday", "Tuseday","Wednesday","Thursday","Friday","Saturday"];
-function DayOfWeekTab(props : TabProps) {
+import type { TabProps } from '../../types';
+
+const DaysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+function DayOfWeekTab(props: TabProps) {
   const [At, setAt] = useState(new Date());
   const [selected, setSelected] = useState<number[]>([0]);
   function reProduceRepeat() {
@@ -26,7 +27,7 @@ function DayOfWeekTab(props : TabProps) {
     const cron = `${UTC_M} ${UTC_H} * * ${selectedDays.join(',')}`;
     const rule = `cron: ${cron}`;
     props.setRepeatRule(rule);
-    props.setSummery(`Every ${selected.map(val=>DaysOfWeek[val]).join(',')} At ${H}:${M}`);
+    props.setSummary(`Every ${selected.map(val => DaysOfWeek[val]).join(',')} At ${H}:${M}`);
   }
   function onDateChange(date:any) {
     setAt(date!);
@@ -44,8 +45,8 @@ function DayOfWeekTab(props : TabProps) {
     <div className="tab-pane fade show active" style={{display:'flex', flexDirection:'column', gap:'10px'}}>
       <div style={{ display:"flex", flexWrap:'wrap', gap:"10px", alignItems:"center", }}>
             <span>Every</span>
-            {DaysOfWeek.map((day,index)=> (
-              <CheckBox isSelected={selected.includes(index)} value={index} label={day} toggleSelection={toggleSelection} />
+            {DaysOfWeek.map((day, index) => (
+              <CheckBox key={index} isSelected={selected.includes(index)} value={index} label={day} toggleSelection={toggleSelection} />
             ))}
         </div>
       <div style={{ display:"flex", gap:"10px", alignItems:"center", }}>

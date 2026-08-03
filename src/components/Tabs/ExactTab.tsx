@@ -1,14 +1,14 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 import { useEffect, useState } from "react";
 import ReactDatePicker from "react-datepicker";
 
-function ExactTab(props : TabProps) {
+import type { TabProps } from '../../types';
+
+function ExactTab(props: TabProps) {
   const [At, setAt] = useState(new Date());
   function reProduceRepeat() {
     const rule = `exact:${At.toUTCString()}`;
     props.setRepeatRule(rule);
-    props.setSummery(`Exactly At ${At.toLocaleString()}`);
+    props.setSummary(`Exactly At ${At.toLocaleString()}`);
   }
   function onDateChange(date:any) {
     setAt(date!);
